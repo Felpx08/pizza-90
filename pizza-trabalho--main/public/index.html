@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Define o conjunto de caracteres -->
+<meta charset="UTF-8"/>
+
+<!-- Responsividade para dispositivos móveis -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<!-- Título da página -->
+<title>🍕 Pizzaria</title>
+
+<!-- Pré-conexão com o Google Fonts para melhorar performance -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<!-- Importa a fonte Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Importa o CSS do projeto -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ===================== TELA DE LOGIN ===================== -->
+<div id="tela-login">
+<div class="login-box">
+
+<!-- Logo e título -->
+<div class="login-logo">
+<span class="em">🍕</span>
+<h1>Pizzaria</h1>
+<p>Sistema de Gestão · Faça login para continuar</p>
+</div>
+
+<!-- Mensagem de erro -->
+<div class="login-erro" id="login-erro"></div>
+
+<!-- Campo de e-mail -->
+<div class="fg">
+<label>E-mail</label>
+<input id="l-email" type="email" placeholder="admin@pizzaria.com"
+onkeydown="if(event.key==='Enter') fazerLogin()">
+</div>
+
+<!-- Campo de senha -->
+<div class="fg">
+<label>Senha</label>
+<input id="l-senha" type="password" placeholder="••••••"
+onkeydown="if(event.key==='Enter') fazerLogin()">
+</div>
+
+<!-- Botão de login -->
+<button class="btn btn-red" id="btn-login"
+style="width:100%;padding:10px;margin-top:4px"
+onclick="fazerLogin()">
+Entrar
+</button>
+
+<!-- Dica para criar usuário admin -->
+<p style="text-align:center;font-size:.69rem;color:var(--muted);margin-top:14px">
+Rode <strong style="color:var(--text)">node seed.js</strong> para criar o admin inicial
+</p>
+</div>
+</div>
+
+<!-- ===================== APP PRINCIPAL ===================== -->
+<div id="app">
+
+<!-- ===== SIDEBAR (MENU LATERAL) ===== -->
+<aside id="sidebar">
+
+<!-- Logo e usuário -->
+<div class="sb-logo">
+<h1>🍕 Pizzaria</h1>
+<div class="sb-user">
+<span class="tag" id="sb-perfil">—</span> <!-- Perfil do usuário -->
+<span id="sb-nome">—</span> <!-- Nome do usuário -->
+</div>
+</div>
+
+<!-- Menu de navegação -->
+<nav class="sb-nav">
+
+<!-- Grupo geral -->
+<div class="sb-group">Geral</div>
+
+<!-- Botões de navegação -->
+<button class="nav-btn ativo" onclick="ir('dashboard',this)">
+<span class="ic">📊</span><span>Dashboard</span>
+</button>
+
+<button class="nav-btn" onclick="ir('pedidos',this)">
+<span class="ic">📋</span><span>Pedidos</span>
+</button>
+
+<!-- Grupo cadastros -->
+<div class="sb-group">Cadastros</div>
+
+<button class="nav-btn" onclick="ir('pizzas',this)">
+<span class="ic">🍕</span><span>Pizzas</span>
+</button>
+
+<button class="nav-btn" onclick="ir('clientes',this)">
+<span class="ic">👥</span><span>Clientes</span>
+</button>
+
+<!-- Área de usuários (somente admin) -->
+<div class="sb-group" id="menu-usuarios" style="display:none">Sistema</div>
+
+<button class="nav-btn" id="btn-usuarios" onclick="ir('usuarios',this)"
+style="display:none">
+<span class="ic">🔐</span><span>Usuários</span>
+</button>
+
+<!-- Área de mesas (garçom) -->
+<div class="sb-group" id="sb-group-garcom" style="display:none">Mesas</div>
+
+<button class="nav-btn" id="btn-nav-mesas" onclick="ir('mesas',this)"
+style="display:none">
+<span class="ic">🪑</span><span>Minhas Mesas</span>
+</button>
+</nav>
+
+<!-- Rodapé -->
+<div class="sb-footer">
+<span>v2.0</span>
+<button class="btn-logout" onclick="sair()">Sair</button>
+</div>
+</aside>
+
+<!-- ===================== CONTEÚDO ===================== -->
+<div id="conteudo">
+
+<!-- ===== DASHBOARD ===== -->
+<section id="pg-dashboard" class="secao ativa">
+
+<!-- Cabeçalho -->
+<div class="pg-header">
+<div>
+<h2>Dashboard</h2>
+<p>Resumo do sistema</p>
+</div>
+
+<!-- Botão atualizar -->
+<button class="btn btn-ghost btn-sm" onclick="carregarDashboard()">↻ Atualizar</button>
+</div>
+
+<!-- Corpo -->
+<div class="pg-body">
+
+<!-- Cards de estatísticas -->
+<div class="stats-grid">
+
+<!-- Exemplo de card -->
+<div class="stat cr">
+<span class="ico">📋</span>
+<div class="lbl">Pedidos</div>
+<div class="val" id="s-ped">—</div>
+<div class="sub">carregando</div>
+</div>
+
+<!-- Outros cards seguem o mesmo padrão -->
+</div>
+
+<!-- Grid com informações -->
+<div class="dash-grid">
+
+<!-- Pedidos recentes -->
+<div class="card">
+<div class="card-head">
+<h3>Pedidos Recentes</h3>
+
+<!-- Botão para criar pedido -->
+<button class="btn btn-red btn-sm"
+onclick="ir('pedidos', document.querySelector('[onclick*=pedidos]'))">
++ Novo
+</button>
+</div>
+
+<div class="card-body" id="dash-pedidos">
+<!-- Loader -->
+<div class="spin-wrap"><div class="spin"></div> Carregando...</div>
+</div>
+</div>
+
+<!-- Cardápio -->
+<div class="card">
+<div class="card-head"><h3>Cardápio Ativo</h3></div>
+<div class="card-body" id="dash-cardapio">
+<div class="spin-wrap"><div class="spin"></div> Carregando...</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ===================== OUTRAS PÁGINAS ===================== -->
+<!-- Pedidos, Pizzas, Clientes, Usuários e Mesas seguem o mesmo padrão:
+- Cabeçalho (pg-header)
+- Corpo (pg-body)
+- Tabela ou conteúdo dinâmico -->
+
+</div>
+</div>
+
+<!-- ===================== MODAIS ===================== -->
+<!-- Modais são janelas que abrem por cima da tela -->
+
+<!-- Modal de pizza -->
+<div id="m-pizza" class="modal-bg">
+<div class="modal">
+<h3>Nova Pizza</h3>
+
+<!-- ID oculto (usado na edição) -->
+<input type="hidden" id="p-id">
+
+<!-- Campos do formulário -->
+<div class="fg">
+<label>Nome *</label>
+<input id="p-nome" placeholder="Ex: Calabresa">
+</div>
+
+<!-- Botões -->
+<div class="modal-foot">
+<button class="btn btn-ghost" onclick="fechar('m-pizza')">Cancelar</button>
+<button class="btn btn-red" onclick="salvarPizza()">Salvar</button>
+</div>
+</div>
+</div>
+
+<!-- Outros modais seguem o mesmo padrão:
+Cliente, Pedido, Usuário, Status, Mesa -->
+
+<!-- ===================== TOAST ===================== -->
+<!-- Área para mensagens rápidas (notificações) -->
+<div id="toast"></div>
+
+<!-- ===================== SCRIPT ===================== -->
+<!-- Importa o JavaScript principal -->
+<script src="script.js"></script>
+
+</body>
+</html>
